@@ -76,25 +76,25 @@ class DopamineApp(QObject):
             if success:
                 self.tray.setIcon(self.icon_active)
                 self.tray.set_active(True)
-                self._show_osd("Uyku Engellendi", True)
+                self._show_osd("Sleep Inhibited", True)
                 
                 # Start Timer if enabled
                 if self.settings.get("timer_enabled"):
                     duration = self.settings.get("timer_duration") * 60 * 1000 # convert to ms
                     self.timer.start(duration)
             else:
-                self._show_osd("Hata: Engellenemedi!", False)
+                self._show_osd("Error: Could not inhibit sleep!", False)
         else:
             self.inhibitor.uninhibit()
             self.tray.setIcon(self.icon_inactive)
             self.tray.set_active(False)
-            self._show_osd("Normal Mod (Uyku Aktif)", False)
+            self._show_osd("Normal Mode (Sleep Active)", False)
             self.timer.stop()
             
     def on_timer_expire(self):
         # Timer finished, turn off inhibitor
         self.set_active(False)
-        self._show_osd("Zamanlayıcı Doldu", False)
+        self._show_osd("Timer Expired", False)
         
     def _show_osd(self, text: str, active: bool):
         if self.settings.get("osd_enabled"):

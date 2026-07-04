@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Dopamine — Evrensel Linux Ekran Koruyucu Engelleyici
-GNOME Caffeine'in KDE, GNOME, XFCE ve tüm Linux DE'lerde çalışan alternatifi.
+Dopamine — Universal Linux Screen & Sleep Inhibitor
+A universal alternative to GNOME Caffeine that works on KDE, GNOME, XFCE, and all Linux DEs.
 
 Kullanım: python3 dopamine.py
 """
@@ -24,13 +24,13 @@ def check_dependencies():
     try:
         import PyQt6
     except ImportError:
-        missing.append("PyQt6  →  pip install PyQt6  (ya da: sudo apt install python3-pyqt6)")
+        missing.append("PyQt6  →  pip install PyQt6  (or: sudo apt install python3-pyqt6)")
 
     if missing:
-        print("❌ Eksik bağımlılıklar:")
+        print("❌ Missing dependencies:")
         for dep in missing:
             print(f"   • {dep}")
-        print("\n💡 Tüm bağımlılıklar için: ./install.sh")
+        print("\n💡 For all dependencies run: ./install.sh")
         sys.exit(1)
 
 
@@ -86,7 +86,7 @@ def main():
     # Check for system tray support
     from PyQt6.QtWidgets import QSystemTrayIcon
     if not QSystemTrayIcon.isSystemTrayAvailable():
-        print("⚠  Sistem tray bulunamadı. Masaüstü ortamınız tray'i desteklemiyor olabilir.")
+        print("⚠  System tray not found. Your desktop environment might not support it.")
 
     dopamine = DopamineApp(app)
     

@@ -98,4 +98,4 @@ class DesktopEnvironment:
             DesktopEnvironment.LXDE: "LXDE",
             DesktopEnvironment.LXQT: "LXQt",
         }
-        return names.get(de, "Bilinmeyen Masaüstü")
+        return names.get(de, "Unknown Desktop")

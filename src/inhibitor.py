@@ -132,7 +132,7 @@ class Inhibitor:
             "systemd-inhibit": "systemd-inhibit",
             "xdg-screensaver": "xdg-screensaver",
             "xset":            "xset",
-            "xdotool":         "xdotool (simülasyon)",
+            "xdotool":         "xdotool (simulation)",
         }
         return names.get(self._method or "", "—")
 
@@ -149,7 +149,7 @@ class Inhibitor:
         fd = manager.Inhibit(
             "idle:sleep:handle-lid-switch",
             "Dopamine",
-            "Kullanıcı ekranı açık tutmak istiyor",
+            "User requested to keep screen awake",
             "block",
         )
         self._inhibit_fd = fd.take()
@@ -177,7 +177,7 @@ class Inhibitor:
             try:
                 obj = bus.get_object(svc, path)
                 ss = dbus.Interface(obj, iface)
-                cookie = ss.Inhibit("Dopamine", "Kullanıcı isteği")
+                cookie = ss.Inhibit("Dopamine", "User request")
                 self._inhibit_cookie = int(cookie)
                 self._screensaver_service = svc
                 self._method = "screensaver"
@@ -212,7 +212,7 @@ class Inhibitor:
         cookie = iface.Inhibit(
             "Dopamine",
             dbus.UInt32(0),
-            "Kullanıcı isteği",
+            "User request",
             dbus.UInt32(12),
         )
         self._inhibit_cookie = int(cookie)
@@ -240,7 +240,7 @@ class Inhibitor:
                 "systemd-inhibit",
                 "--what=idle:sleep:handle-lid-switch",
                 "--who=Dopamine",
-                "--why=Kullanıcı isteği",
+                "--why=User request",
                 "--mode=block",
                 "sleep", "infinity",
             ],

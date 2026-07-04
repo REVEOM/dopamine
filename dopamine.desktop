@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Dopamine
-Comment=Evrensel Linux Ekran Koruyucu Engelleyici (Caffeine Alternatifi)
-GenericName=Ekran Uyanık Tutucu
+Comment=Universal Linux Screen & Sleep Inhibitor (Caffeine Alternative)
+GenericName=Screen Awake Utility
 Exec=bash -c 'cd "$(dirname "%k")" && python3 dopamine.py'
 Icon=utilities-system-monitor
 Type=Application
@@ -12,5 +12,5 @@ X-GNOME-Autostart-enabled=false
 Actions=Toggle;
 
 [Desktop Action Toggle]
-Name=Aktifleştir / Devre Dışı Bırak
+Name=Enable / Disable
 Exec=bash -c 'cd "$(dirname "%k")" && python3 dopamine.py --toggle'

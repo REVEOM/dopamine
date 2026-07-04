@@ -17,7 +17,7 @@ class SettingsDialog(QDialog):
         super().__init__(parent)
         self.settings = settings
         
-        self.setWindowTitle("Dopamine Ayarları")
+        self.setWindowTitle("Dopamine Settings")
         self.resize(400, 300)
         
         self.layout = QVBoxLayout(self)
@@ -88,13 +88,13 @@ class SettingsDialog(QDialog):
         """)
         
         # --- Core Options ---
-        self.core_group = QGroupBox("Temel Özellikler")
+        self.core_group = QGroupBox("Core Features")
         self.core_layout = QVBoxLayout(self.core_group)
         
-        self.cb_inhibit_idle = QCheckBox("Boşta ekran kapanmasını engelle")
-        self.cb_inhibit_sleep = QCheckBox("Sistem uykusunu engelle")
-        self.cb_autostart = QCheckBox("Sistem açılışında başlat (Otomatik Başlat)")
-        self.cb_start_active = QCheckBox("Açıldığında otomatik aktif et")
+        self.cb_inhibit_idle = QCheckBox("Prevent screen from turning off (Idle)")
+        self.cb_inhibit_sleep = QCheckBox("Prevent system sleep/suspend")
+        self.cb_autostart = QCheckBox("Start at login (Autostart)")
+        self.cb_start_active = QCheckBox("Enable automatically on startup")
         
         self.core_layout.addWidget(self.cb_inhibit_idle)
         self.core_layout.addWidget(self.cb_inhibit_sleep)
@@ -102,26 +102,26 @@ class SettingsDialog(QDialog):
         self.core_layout.addWidget(self.cb_start_active)
         
         # --- UI Options ---
-        self.ui_group = QGroupBox("Arayüz ve Bildirimler")
+        self.ui_group = QGroupBox("Interface & Notifications")
         self.ui_layout = QFormLayout(self.ui_group)
         
-        self.cb_osd_enabled = QCheckBox("Ekran bildirimini (OSD) göster")
+        self.cb_osd_enabled = QCheckBox("Show On-Screen Display (OSD)")
         self.combo_osd_pos = QComboBox()
         self.combo_osd_pos.addItems([
             "bottom-center", "bottom-left", "bottom-right", "top-center"
         ])
         
         self.ui_layout.addRow(self.cb_osd_enabled)
-        self.ui_layout.addRow("OSD Konumu:", self.combo_osd_pos)
+        self.ui_layout.addRow("OSD Position:", self.combo_osd_pos)
         
         # --- Timer Options ---
-        self.timer_group = QGroupBox("Zamanlayıcı")
+        self.timer_group = QGroupBox("Timer")
         self.timer_layout = QHBoxLayout(self.timer_group)
         
-        self.cb_timer_enabled = QCheckBox("Zamanlayıcı aktif")
+        self.cb_timer_enabled = QCheckBox("Enable timer")
         self.spin_timer = QSpinBox()
         self.spin_timer.setRange(1, 1440) # up to 24 hours
-        self.spin_timer.setSuffix(" dakika")
+        self.spin_timer.setSuffix(" minutes")
         
         self.timer_layout.addWidget(self.cb_timer_enabled)
         self.timer_layout.addWidget(self.spin_timer)
@@ -135,8 +135,8 @@ class SettingsDialog(QDialog):
         
         # Buttons
         self.btn_layout = QHBoxLayout()
-        self.btn_save = QPushButton("Kaydet")
-        self.btn_cancel = QPushButton("İptal")
+        self.btn_save = QPushButton("Save")
+        self.btn_cancel = QPushButton("Cancel")
         
         self.btn_save.clicked.connect(self.save_and_close)
         self.btn_cancel.clicked.connect(self.reject)
@@ -195,7 +195,7 @@ class SettingsDialog(QDialog):
             desktop_content = f"""[Desktop Entry]
 Type=Application
 Name=Dopamine
-Comment=Evrensel Linux Caffeine Alternatifi
+Comment=Universal Linux Screen & Sleep Inhibitor (Caffeine Alternative)
 Exec={os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dopamine.py'))}
 Icon={icon_path}
 Terminal=false

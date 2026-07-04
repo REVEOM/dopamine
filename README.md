@@ -1,57 +1,57 @@
 <div align="center">
   <img src="assets/icon_active.svg" width="128" height="128" alt="Dopamine Icon">
   <h1>Dopamine</h1>
-  <p><b>Evrensel Linux Ekran Koruyucu & Uyku Engelleyici</b></p>
-  <p>GNOME Caffeine'in tüm masaüstü ortamlarında çalışan, daha yetenekli ve gelişmiş versiyonu.</p>
+  <p><b>Universal Linux Screen & Sleep Inhibitor</b></p>
+  <p>A more powerful, universal alternative to GNOME Caffeine that works on any Desktop Environment.</p>
 </div>
 
 ---
 
-## 🎯 Özellikler
+## 🎯 Features
 
-- **Evrensel Uyumluluk:** KDE Plasma, GNOME, XFCE, MATE, Cinnamon, Budgie, i3/Sway gibi popüler masaüstü ortamlarını tam destekler.
-- **Güçlü Fallback Zinciri:** Wayland ve X11 üzerinde `systemd-inhibit`, `login1`, `ScreenSaver` veya `xdotool` yöntemlerini dener, her sistemde sorunsuz çalışır.
-- **Ekran Bildirimleri (OSD):** Ses/Parlaklık değiştirirken çıkan bildirimler gibi şık ekran üzeri (On-Screen Display) bildirimlere sahiptir.
-- **Klavye Kısayolu Desteği:** `--toggle` komutu ile her yerden tek tuşla aktifleştirilebilir/pasifleştirilebilir. (Single Instance çalışır, eski pencereyi kullanır).
-- **Modern Arayüz:** Karanlık tema (Dark Theme) destekli, şık ayarlar menüsü.
+- **Universal Compatibility:** Fully supports KDE Plasma, GNOME, XFCE, MATE, Cinnamon, Budgie, i3/Sway, and more.
+- **Robust Fallback Chain:** Automatically tries `systemd-inhibit`, `login1`, `ScreenSaver`, or `xdotool` across Wayland and X11 to ensure it works anywhere.
+- **On-Screen Display (OSD):** Elegant, fade-in/out popup notifications for status changes (similar to volume/brightness indicators).
+- **Global Hotkey Support:** Toggle via CLI with the `--toggle` argument. Seamlessly integrates with your DE's custom keyboard shortcuts.
+- **Modern UI:** Features a sleek dark theme for the settings menu.
 
-## 📦 Kurulum
+## 📦 Installation
 
-Terminali açın ve şu komutları sırayla girin:
+Open your terminal and run:
 
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/dopamine.git
+git clone https://github.com/YOUR_USERNAME/dopamine.git
 cd dopamine
 
-# Bağımlılıkları kurun (Debian/Ubuntu için):
+# Install dependencies (on Debian/Ubuntu):
 # sudo apt install python3-pyqt6 dbus-python
 
-# Veya pip ile:
+# Or via pip:
 pip install -r requirements.txt
 
-# Sisteme Kur (Uygulama Menüsüne ve Kısayollara ekler)
+# Install System-wide (Adds to App Menu and creates CLI shortcut)
 ./install.sh
 ```
 
-## ⌨️ Kısayol Ekleme (Önerilen)
+## ⌨️ Setting a Keyboard Shortcut (Recommended)
 
-Dopamine'i menüden başlatmak yerine, **Sistem Ayarlarınızın Kısayol Menüsüne** girin ve yeni bir kısayol oluşturup komut olarak şunu girin:
+Instead of launching Dopamine from the menu every time, open your **System Settings > Keyboard Shortcuts** and map a new custom shortcut to the following command:
 
 ```bash
 dopamine --toggle
 ```
 
-Bu sayede istediğiniz zaman tek tuşla Dopamine'i (aktif/pasif) hale getirebilirsiniz! Ekranın altında OSD bildirimini göreceksiniz.
+Now you can enable/disable Dopamine instantly with a keystroke, and you'll see the beautiful OSD popup confirm the action!
 
-## 🛠️ Mimari ve Teknolojiler
+## 🛠️ Architecture & Tech Stack
 
-- **Dil:** Python 3.8+
-- **Arayüz:** PyQt6
-- **İletişim:** D-Bus (dbus-python)
+- **Language:** Python 3.8+
+- **GUI:** PyQt6
+- **IPC:** D-Bus (dbus-python)
 
-## 🤝 Katkıda Bulunma
+## 🤝 Contributing
 
-PR'lar (Pull Requests) her zaman kabul edilir. Masaüstü ortamı bazlı hatalar fark ederseniz lütfen bir Issue açın!
+Pull Requests are always welcome! If you notice any desktop-environment specific bugs, please open an Issue.
 
 ---
-*Dopamine ile ekranınızın kontrolünü geri alın! ☕*
+*Take back control of your screen with Dopamine! ☕*

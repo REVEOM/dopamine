@@ -3,12 +3,12 @@
 
 set -e
 
-echo "=== Dopamine Kurulumu ==="
-echo "Bağımlılıklar kontrol ediliyor..."
+echo "=== Dopamine Installation ==="
+echo "Checking dependencies..."
 
 # 1. Check Python
 if ! command -v python3 &> /dev/null; then
-    echo "❌ Hata: Python3 yüklü değil."
+    echo "❌ Error: Python3 is not installed."
     exit 1
 fi
 
@@ -36,9 +36,9 @@ sed -i "s|Exec=bash -c 'cd \"\$(dirname \"%k\")\" && python3 dopamine.py --toggl
 # Replace Icon with absolute path to our active icon
 sed -i "s|Icon=utilities-system-monitor|Icon=$INSTALL_DIR/assets/icon_active.svg|g" "$DESKTOP_FILE"
 
-echo "✅ Dopamine başarıyla kuruldu!"
+echo "✅ Dopamine installed successfully!"
 echo ""
-echo "Kullanım:"
-echo "1. Uygulama menüsünden 'Dopamine' bularak çalıştırabilirsiniz."
-echo "2. Terminalden 'dopamine' yazarak başlatabilirsiniz."
-echo "3. Kısayol ayarlamak için masaüstü ortamınızın ayarlarından 'dopamine --toggle' komutuna bir tuş atayabilirsiniz."
+echo "Usage:"
+echo "1. Launch 'Dopamine' from your application menu."
+echo "2. Run 'dopamine' from the terminal."
+echo "3. To set up a keyboard shortcut, bind a key to 'dopamine --toggle' in your desktop environment's settings."

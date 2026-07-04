@@ -22,13 +22,13 @@ class TrayIcon(QSystemTrayIcon):
         # Setup Menu
         self.menu = QMenu()
         
-        self.action_toggle = QAction("Aktifleştir", self.menu)
+        self.action_toggle = QAction("Enable", self.menu)
         self.action_toggle.triggered.connect(self.toggle_requested.emit)
         
-        self.action_settings = QAction("Ayarlar...", self.menu)
+        self.action_settings = QAction("Settings...", self.menu)
         self.action_settings.triggered.connect(self.settings_requested.emit)
         
-        self.action_quit = QAction("Çıkış", self.menu)
+        self.action_quit = QAction("Quit", self.menu)
         self.action_quit.triggered.connect(self.quit_requested.emit)
         
         self.menu.addAction(self.action_toggle)
