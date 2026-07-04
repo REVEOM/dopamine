@@ -12,10 +12,10 @@ import fcntl
 import signal
 from pathlib import Path
 
-# Add project root to Python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LOCK_FILE = Path.home() / ".config" / "dopamine" / "dopamine.lock"
+CMD_FILE = Path.home() / ".config" / "dopamine" / "dopamine.cmd"
 
 
 def check_dependencies():
@@ -34,17 +34,19 @@ def check_dependencies():
         sys.exit(1)
 
 
-def send_signal_to_running(sig):
-    """Send a specific signal to the running instance."""
+def send_command_to_running(cmd):
+    """Write command to a file and signal the running instance via SIGUSR1."""
     if not LOCK_FILE.exists():
         print("Dopamine is not running.")
         sys.exit(1)
         
     try:
+        with open(CMD_FILE, "w") as f:
+            f.write(cmd)
+            
         with open(LOCK_FILE, "r") as f:
             pid = int(f.read().strip())
-        os.kill(pid, sig)
-        print("Command sent to running instance.")
+        os.kill(pid, signal.SIGUSR1)
         sys.exit(0)
     except Exception as e:
         print(f"Error communicating with running instance: {e}")
@@ -53,12 +55,17 @@ def send_signal_to_running(sig):
 def main():
     check_dependencies()
     
-    if "--toggle" in sys.argv:
-        send_signal_to_running(signal.SIGUSR1)
-    elif "--settings" in sys.argv:
-        send_signal_to_running(signal.SIGUSR2)
-    elif "--quit" in sys.argv:
-        send_signal_to_running(signal.SIGTERM)
+    # Parse Arguments
+    if "-a" in sys.argv or "--start" in sys.argv:
+        send_command_to_running("start")
+    elif "-s" in sys.argv or "--stop" in sys.argv:
+        send_command_to_running("stop")
+    elif "-q" in sys.argv or "--quit" in sys.argv:
+        send_command_to_running("quit")
+    elif "-h" in sys.argv or "--settings" in sys.argv:
+        send_command_to_running("settings")
+    elif "-t" in sys.argv or "--toggle" in sys.argv:
+        send_command_to_running("toggle")
 
     # Ensure config dir exists
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -72,7 +79,7 @@ def main():
         os.write(lock_fd, str(os.getpid()).encode())
     except BlockingIOError:
         print("Dopamine is already running.")
-        print("Use: dopamine --toggle | --settings | --quit")
+        print("Use: dopamine [-a start] [-s stop] [-h settings] [-q quit] [-t toggle]")
         sys.exit(1)
 
     from PyQt6.QtWidgets import QApplication
@@ -95,27 +102,29 @@ def main():
 
     dopamine = DopamineApp(app)
     
-    # Setup Signal handler for toggle
-    
-    # In PyQt, to handle signals cleanly without blocking the event loop:
-    # We can use a QSocketNotifier or just a simple QTimer.
-    # QTimer is easier for polling signal flags, or signal.signal + callback.
-    
+    # Setup Signal handler for commands
     def sigusr1_handler(signum, frame):
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(0, dopamine.toggle)
-        
-    def sigusr2_handler(signum, frame):
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(0, dopamine.show_settings)
-        
-    def sigterm_handler(signum, frame):
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(0, dopamine.quit_app)
-        
+        try:
+            if CMD_FILE.exists():
+                with open(CMD_FILE, "r") as f:
+                    cmd = f.read().strip()
+                CMD_FILE.unlink(missing_ok=True)
+                
+                from PyQt6.QtCore import QTimer
+                if cmd == "start":
+                    QTimer.singleShot(0, lambda: dopamine.set_active(True))
+                elif cmd == "stop":
+                    QTimer.singleShot(0, lambda: dopamine.set_active(False))
+                elif cmd == "toggle":
+                    QTimer.singleShot(0, dopamine.toggle)
+                elif cmd == "settings":
+                    QTimer.singleShot(0, dopamine.show_settings)
+                elif cmd == "quit":
+                    QTimer.singleShot(0, dopamine.quit_app)
+        except Exception as e:
+            print(f"Error reading command: {e}")
+            
     signal.signal(signal.SIGUSR1, sigusr1_handler)
-    signal.signal(signal.SIGUSR2, sigusr2_handler)
-    signal.signal(signal.SIGTERM, sigterm_handler)
     
     # Let Python process signals periodically
     from PyQt6.QtCore import QTimer
@@ -131,6 +140,7 @@ def main():
         os.close(lock_fd)
         try:
             LOCK_FILE.unlink()
+            CMD_FILE.unlink(missing_ok=True)
         except:
             pass
 

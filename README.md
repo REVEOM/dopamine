@@ -33,12 +33,20 @@ pip install -r requirements.txt
 ./install.sh
 ```
 
-## ⌨️ Setting a Keyboard Shortcut (Recommended)
+## ⌨️ Command Line Interface & Shortcuts
 
-Instead of launching Dopamine from the menu every time, open your **System Settings > Keyboard Shortcuts** and map a new custom shortcut to the following command:
+Dopamine can be fully controlled from the terminal or bound to global keyboard shortcuts.
+
+- `dopamine -a` or `--start` : Enable Sleep Inhibitor (Keep awake)
+- `dopamine -s` or `--stop` : Disable Sleep Inhibitor (Normal mode)
+- `dopamine -t` or `--toggle` : Toggle state
+- `dopamine -h` or `--settings` : Open settings menu
+- `dopamine -q` or `--quit` : Quit Dopamine
+
+To set a keyboard shortcut, open your **System Settings > Keyboard Shortcuts** and map a new custom shortcut to:
 
 ```bash
-dopamine --toggle
+dopamine -t
 ```
 
 Now you can enable/disable Dopamine instantly with a keystroke, and you'll see the beautiful OSD popup confirm the action!
