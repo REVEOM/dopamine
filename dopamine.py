@@ -96,8 +96,6 @@ def main():
     dopamine = DopamineApp(app)
     
     # Setup Signal handler for toggle
-    import signal
-    import socket
     
     # In PyQt, to handle signals cleanly without blocking the event loop:
     # We can use a QSocketNotifier or just a simple QTimer.
