@@ -60,6 +60,9 @@ class DopamineApp(QObject):
         
         if self.settings.get("start_active"):
             self.set_active(True)
+        else:
+            # Let the user know the app successfully started in background
+            self._show_osd("Dopamine Started", False)
             
         # Optional: command line support for "--toggle" if single instance exists
         if "--toggle" in sys.argv:

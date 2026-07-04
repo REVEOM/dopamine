@@ -34,8 +34,8 @@ def check_dependencies():
         sys.exit(1)
 
 
-def send_toggle_signal():
-    """Send SIGUSR1 to the running instance."""
+def send_signal_to_running(sig):
+    """Send a specific signal to the running instance."""
     if not LOCK_FILE.exists():
         print("Dopamine is not running.")
         sys.exit(1)
@@ -43,8 +43,8 @@ def send_toggle_signal():
     try:
         with open(LOCK_FILE, "r") as f:
             pid = int(f.read().strip())
-        os.kill(pid, signal.SIGUSR1)
-        print("Toggled Dopamine state.")
+        os.kill(pid, sig)
+        print("Command sent to running instance.")
         sys.exit(0)
     except Exception as e:
         print(f"Error communicating with running instance: {e}")
@@ -54,7 +54,11 @@ def main():
     check_dependencies()
     
     if "--toggle" in sys.argv:
-        send_toggle_signal()
+        send_signal_to_running(signal.SIGUSR1)
+    elif "--settings" in sys.argv:
+        send_signal_to_running(signal.SIGUSR2)
+    elif "--quit" in sys.argv:
+        send_signal_to_running(signal.SIGTERM)
 
     # Ensure config dir exists
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -67,7 +71,8 @@ def main():
         os.ftruncate(lock_fd, 0)
         os.write(lock_fd, str(os.getpid()).encode())
     except BlockingIOError:
-        print("Dopamine is already running. Use --toggle to toggle state.")
+        print("Dopamine is already running.")
+        print("Use: dopamine --toggle | --settings | --quit")
         sys.exit(1)
 
     from PyQt6.QtWidgets import QApplication
@@ -99,13 +104,20 @@ def main():
     # QTimer is easier for polling signal flags, or signal.signal + callback.
     
     def sigusr1_handler(signum, frame):
-        # We need to call dopamine.toggle() safely.
-        # Python signal handlers run in the main thread, but PyQt might warn.
-        # Using a QTimer.singleShot is safe.
         from PyQt6.QtCore import QTimer
         QTimer.singleShot(0, dopamine.toggle)
         
+    def sigusr2_handler(signum, frame):
+        from PyQt6.QtCore import QTimer
+        QTimer.singleShot(0, dopamine.show_settings)
+        
+    def sigterm_handler(signum, frame):
+        from PyQt6.QtCore import QTimer
+        QTimer.singleShot(0, dopamine.quit_app)
+        
     signal.signal(signal.SIGUSR1, sigusr1_handler)
+    signal.signal(signal.SIGUSR2, sigusr2_handler)
+    signal.signal(signal.SIGTERM, sigterm_handler)
     
     # Let Python process signals periodically
     from PyQt6.QtCore import QTimer
